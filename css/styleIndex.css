@@ -20,14 +20,15 @@ h1 {
   @apply w-15 h-auto;
 }
 
-.banderas-titol{
+.banderas-titol {
   @apply flex items-center gap-2;
 }
 
-.clasificacio{
-  @apply grid grid-cols-1 md:grid-cols-3 gap-6 w-full;}
+.clasificacio {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-6 w-full;
+}
 
-.banderas{
+.banderas {
   @apply w-8 h-auto;
 }
 
@@ -39,8 +40,8 @@ h1 {
   @apply inline-block py-1.5 px-2 font-bold uppercase tracking-wider text-white hover:text-[#E3BF3B] transition-colors duration-300 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF099] rounded;
 }
 
-.navegacio .pagina-actual{
-  @apply text-[#E3BF3B] hover:text-white
+.navegacio .pagina-actual {
+  @apply text-[#E3BF3B] hover:text-white;
 }
 
 .separador {
@@ -205,10 +206,55 @@ h1 {
   @apply block w-full px-4 py-2 text-sm text-white hover:bg-[#E3BF3B] hover:text-[#0E2533] transition-colors text-center;
 }
 
-.submenu li{
+.submenu li {
   @apply w-full;
 }
 
 .desplegable {
   @apply font-bold uppercase text-sm text-white cursor-pointer hover:text-[#E3BF3B];
+}
+
+.partit-contenidor {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 md:p-8;
+}
+
+.columna-marcador {
+  @apply flex flex-col justify-center w-full;
+}
+
+.titol-partit {
+  @apply text-center uppercase;
+}
+
+.marcador-bloc {
+  @apply flex items-center justify-center gap-6 sm:gap-10;
+}
+
+.equip-resum {
+  @apply flex flex-col items-center gap-2.5;
+}
+
+.img-escut-resum {
+  @apply w-24 h-24 sm:w-28 sm:h-28 object-contain;
+}
+
+.resultat-centre {
+  @apply flex flex-col items-center justify-center gap-1;
+}
+
+.resultat {
+  @apply font-['Oswald'] font-bold text-6xl text-[#E3BF3B] tracking-widest whitespace-nowrap;
+}
+
+.fase-partit {
+  @apply text-xs font-['Montserrat'] font-bold text-[#FFF099] tracking-widest uppercase mb-0.5;
+}
+
+.video-resum {
+  @apply w-full aspect-video bg-[#102544]/70 border border-dashed border-[#E3BF3B]/40 rounded-xl flex items-center justify-center text-gray-400 text-sm overflow-hidden;
+}
+
+.video-resum iframe,
+.video-resum video {
+  @apply w-full h-full object-cover rounded-xl;
 }

@@ -26,6 +26,8 @@
                 <li class="separador" aria-hidden="true">|</li>
                 <li><a href="vista/millorsPartits.php">Millors Partits 25-26</a></li>
                 <li class="separador" aria-hidden="true">|</li>
+                <li><a href="vista/records.php">Records</a></li>
+                <li class="separador" aria-hidden="true">|</li>
                 <li class="menu-equips">
                     <button type="button" class="desplegable" aria-expanded="false">EQUIPS ▾</button>
                     <ul class="submenu">
@@ -196,19 +198,19 @@
                             <span class="num">1</span>
                             <img src="img/Escuts/España/escut-barça.webp" alt="escut equip top1 ES" tabindex="0">
                             <span class="nom">FC BARCELONA</span>
-                            <span class="dada">39</span>
+                            <span class="dada">42</span>
                         </li>
                         <li class="element top-2">
                             <span class="num">2</span>
-                            <img src="img/Escuts/España/escut-atletico.webp" alt="escut equip top2 ES" tabindex="0">
-                            <span class="nom">ATLETICO DE MADRID</span>
-                            <span class="dada">34</span>
+                            <img src="img/Escuts/España/escut-madrid.webp" alt="escut equip top2 ES" tabindex="0">
+                            <span class="nom">REAL MADRID</span>
+                            <span class="dada">36</span>
                         </li>
                         <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="img/Escuts/España/escut-madrid.webp" alt="escut equip top3 ES" tabindex="0">
-                            <span class="nom">REAL MADRID</span>
-                            <span class="dada">33</span>
+                            <img src="img/Escuts/España/escut-atletico.webp" alt="escut equip top3 ES" tabindex="0">
+                            <span class="nom">ATLETICO DE MADRID</span>
+                            <span class="dada">34</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
@@ -237,31 +239,31 @@
                             <span class="num">1</span>
                             <img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="escut equip top1 ING" tabindex="0">
                             <span class="nom">ARSENAL FC</span>
-                            <span class="dada">29</span>
+                            <span class="dada">30</span>
                         </li>
                         <li class="element top-2">
                             <span class="num">2</span>
                             <img src="img/Escuts/Inglaterra/escut-manCity.webp" alt="escut equip top2 ING" tabindex="0">
                             <span class="nom">MANCHESTER CITY</span>
-                            <span class="dada">23</span>
+                            <span class="dada">26</span>
                         </li>
                         <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="img/Escuts/Inglaterra/escut-brighton.webp" alt="escut equip top3 ING" tabindex="0">
-                            <span class="nom">BRIGHTON FC</span>
-                            <span class="dada">22</span>
+                            <img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="escut equip top3 ING" tabindex="0">
+                            <span class="nom">LIVERPOOL FC</span>
+                            <span class="dada">25</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="escut equip top4 ING" tabindex="0">
-                            <span class="nom">LIVERPOOL FC</span>
-                            <span class="dada">22</span>
+                            <img src="img/Escuts/Inglaterra/escut-brighton.webp" alt="escut equip top4 ING" tabindex="0">
+                            <span class="nom">BRIGHTON FC</span>
+                            <span class="dada">23</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
                             <img src="img/Escuts/Inglaterra/escut-bournemouth.webp" alt="escut equip top5 ING" tabindex="0">
                             <span class="nom">BOURNEMOUTH</span>
-                            <span class="dada">21</span>
+                            <span class="dada">22</span>
                         </li>
                     </ol>
                 </section>

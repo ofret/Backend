@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-[#102544] text-white min-h-screen flex flex-col justify-center py-4 px-4 relative;
+}
+
+header {
+  @apply w-full px-4 mb-4 md:mb-0 md:fixed md:top-5 md:left-6 z-10;
+}
+
+header a {
+  @apply inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF099] rounded;
+}
+
+.logo {
+  @apply w-15 h-auto hover:scale-105 transition-transform;
+}
+
+.contenidor-principal {
+  @apply bg-[#0E2533] border border-[#E3BF3B]/60 rounded-xl p-6 md:p-7 max-w-4xl w-full mx-auto shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-7 items-center;
+}
+
+h1 {
+  @apply md:col-span-2 text-[#E3BF3B] font-['Oswald'] font-bold text-[26px] tracking-wider border-b border-[#E3BF3B]/20 pb-3 mb-1 text-center uppercase;
+}
+
+.contenidor-esquerra {
+  @apply w-full h-full;
+}
+
+.img-login {
+  @apply w-full h-54 md:h-[390px] rounded-xl object-cover border border-[#E3BF3B]/40 shadow-lg;
+}
+
+.img-register {
+  @apply w-full h-60 md:h-[455px] rounded-xl object-cover border border-[#E3BF3B]/40 shadow-lg;
+}
+
+.contenidor-dreta {
+  @apply w-full flex flex-col justify-center;
+}
+
+.contenidor-dreta form {
+  @apply flex flex-col gap-3 w-full;
+}
+
+.contenidor-dreta label {
+  @apply text-[#E3BF3B] font-semibold text-xs uppercase tracking-wider -mb-1;
+}
+
+.contenidor-dreta input {
+  @apply w-full bg-[#102544] border border-[#E3BF3B] rounded-lg px-4 py-2 text-sm text-white placeholder:text-gray-300 outline-none focus:border-[#FFF099] focus:ring-2 focus:ring-[#FFF099] transition-all;
+}
+
+.btn-iniciar {
+  @apply w-full font-['Montserrat'] font-bold tracking-wide bg-gradient-to-r from-[#FFF099] via-[#E3BF3B] to-[#B38F19] text-[#061118] cursor-pointer uppercase py-2.5 rounded-lg shadow-md hover:brightness-110 transition-all mt-1.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+}
+
+.links {
+  @apply flex justify-between items-center mt-1;
+}
+
+.contenidor-dreta a {
+  @apply inline-block py-1 px-2 text-[#E3BF3B]/80 hover:text-[#FFF099] text-xs underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF099] rounded;
+}
+
+.logo-dr {
+  @apply w-30 h-auto mx-auto mt-2.5 opacity-95;
+}
+
+.register-app {
+  @apply flex justify-center items-center gap-6 flex-wrap;
+}
+
+.register-app a {
+  @apply w-11 h-11 rounded-full bg-[#132f42] border border-[#E3BF3B]/40 flex items-center justify-center p-2 transition-transform duration-200 hover:scale-110 hover:border-[#E3BF3B];
+}
+
+.register-app img {
+  @apply w-full h-full object-contain;
+}
+
+.linia-app {
+  @apply flex items-center gap-3 w-full my-3.5 text-xs text-gray-300 before:content-[''] before:flex-1 before:h-px before:bg-[#E3BF3B]/40 after:content-[''] after:flex-1 after:h-px after:bg-[#E3BF3B]/40;
+}

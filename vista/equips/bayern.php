@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Informació futbol actualitat">
-    <title>LIVERPOOL</title>
+    <title>BAYERN MUNIC</title>
     <link rel="stylesheet" href="../../css/output2.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&display=swap"
@@ -23,19 +23,21 @@
             <ul>
                 <li><a href="../../index.php">Inici</a></li>
                 <li class="separador" aria-hidden="true">|</li>
-                <li><a href="../millorsPartits.html">Millors Partits 25-26</a></li>
+                <li><a href="../millorsPartits.php">Millors Partits 25-26</a></li>
+                <li class="separador" aria-hidden="true">|</li>
+                <li><a href="../records.php">Records</a></li>
                 <li class="separador" aria-hidden="true">|</li>
                 <li class="menu-equips">
                     <button type="button" class="desplegable" aria-expanded="false">EQUIPS ▾</button>
                     <ul class="submenu">
-                        <li><a href="barça.html">Barça</a></li>
-                        <li><a href="madrid.html">Madrid</a></li>
-                        <li><a href="atletico.html">Atletico</a></li>
-                        <li><a href="manCity.html">Man City</a></li>
-                        <li><a href="arsenal.html">Arsenal</a></li>
-                        <li><a href="liverpool.html">Liverpool</a></li>
-                        <li><a href="bayern.html">Bayern</a></li>
-                        <li><a href="psg.html">PSG</a></li>
+                        <li><a href="barça.php">Barça</a></li>
+                        <li><a href="madrid.php">Madrid</a></li>
+                        <li><a href="atletico.php">Atletico</a></li>
+                        <li><a href="manCity.php">Man City</a></li>
+                        <li><a href="arsenal.php">Arsenal</a></li>
+                        <li><a href="liverpool.php">Liverpool</a></li>
+                        <li><a href="#">Bayern</a></li>
+                        <li><a href="psg.php">PSG</a></li>
                     </ul>
                 </li>
             </ul>
@@ -54,17 +56,32 @@
 
     </header>
 
-    <h1>LIVERPOOL FC</h1>
+    <h1>BAYERN MUNIC</h1>
 
     <main id="contingut-principal" class="contenidor">
 
-        <section class="fila" aria-label="Informació Liverpool">
+        <section class="fila" aria-label="Informació Bayern">
             <section class="targeta">
-                <img class="img-escut" src="../../img/Escuts/Inglaterra/escut-liverpool.webp" alt="Millors Equips - Escut Liverpool">
+                <img class="img-escut" src="../../img/Escuts/Resta/escut-bayern.webp" alt="Millors Equips - Escut Bayern">
             </section>
         </section>
 
     </main>
+
+    <footer class="peu-pagina">
+        <nav class="peu-navegacio" aria-label="Navegació del peu de pàgina">
+            <a href="../../index.php">Inici</a>
+            <span aria-hidden="true">|</span>
+            <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="../../controlador/tancar-sessio.php">Tancar sessió</a>
+            <?php else: ?>
+                <a href="../../controlador/login.php">Iniciar sessió</a>
+                <span aria-hidden="true">|</span>
+                <a href="../../controlador/register.php">Registra't</a>
+            <?php endif; ?>
+        </nav>
+        <p>&copy; 2026 Informació Futbol Actual - Oriol Fret</p>
+    </footer>
 
 </body>
 

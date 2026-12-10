@@ -23,19 +23,21 @@
             <ul>
                 <li><a href="../index.php">Inici</a></li>
                 <li class="separador" aria-hidden="true">|</li>
-                <li><a href="#" class="pagina-actual">Millors Partits 25-26</a></li>
+                <li><a href="millorsPartits.php">Millors Partits 25-26</a></li>
+                <li class="separador" aria-hidden="true">|</li>
+                <li><a href="#" class="pagina-actual">Records</a></li>
                 <li class="separador" aria-hidden="true">|</li>
                 <li class="menu-equips">
                     <button type="button" class="desplegable" aria-expanded="false">EQUIPS ▾</button>
                     <ul class="submenu">
-                        <li><a href="../vista/equips/barça.html">Barça</a></li>
-                        <li><a href="../vista/equips/madrid.html">Madrid</a></li>
-                        <li><a href="../vista/equips/atletico.html">Atletico</a></li>
-                        <li><a href="../vista/equips/manCity.html">Man City</a></li>
-                        <li><a href="../vista/equips/arsenal.html">Arsenal</a></li>
-                        <li><a href="../vista/equips/liverpool.html">Liverpool</a></li>
-                        <li><a href="../vista/equips/bayern.html">Bayern</a></li>
-                        <li><a href="../vista/equips/psg.html">PSG</a></li>
+                        <li><a href="equips/barça.php">Barça</a></li>
+                        <li><a href="equips/madrid.php">Madrid</a></li>
+                        <li><a href="equips/atletico.php">Atletico</a></li>
+                        <li><a href="equips/manCity.php">Man City</a></li>
+                        <li><a href="equips/arsenal.php">Arsenal</a></li>
+                        <li><a href="equips/liverpool.php">Liverpool</a></li>
+                        <li><a href="equips/bayern.php">Bayern</a></li>
+                        <li><a href="equips/psg.php">PSG</a></li>
                     </ul>
                 </li>
             </ul>
@@ -54,6 +56,28 @@
 
     </header>
 
-    <main id="contingut-principal" class="contenidor"></main>
+    <main id="contingut-principal" class="contenidor">
 
-    <h1>MILLORS PARTITS 25-26</h1>
+        <h1>RECORDS HISTÒRICS DEL FUTBOL</h1>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="peu-pagina">
+        <nav class="peu-navegacio" aria-label="Navegació del peu de pàgina">
+            <a href="../index.php">Inici</a>
+            <span aria-hidden="true">|</span>
+            <?php if (isset($_SESSION['usuari_id'])): ?>
+            <a href="../controlador/tancar-sessio.php">Tancar sessió</a>
+            <?php else: ?>
+            <a href="../controlador/login.php">Iniciar sessió</a>
+            <span aria-hidden="true">|</span>
+            <a href="../controlador/register.php">Registra't</a>
+            <?php endif; ?>
+        </nav>
+        <p>&copy; 2026 Informació Futbol Actual - Oriol Fret</p>
+    </footer>
+
+</body>
+
+</html>

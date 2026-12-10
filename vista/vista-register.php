@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Registra't a la pàgina web">
-  <link rel="stylesheet" href="../css/output.css">
+  <link rel="stylesheet" href="../css/output3.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&display=swap"
     rel="stylesheet">
   <title>Registre</title>
