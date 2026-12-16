@@ -1,4 +1,5 @@
-<!doctype html>
+<!-- Oriol Fret -->
+<!DOCTYPE html>
 <html lang="ca">
 
 <head>
@@ -29,8 +30,8 @@
     <section class="contenidor-dreta">
 
       <?php if (!empty($errors)): ?>
-        <div class="errors" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.12); border: 1px solid #ff4d4d; padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9rem;">
-          <ul style="margin: 0; padding-left: 18px;">
+        <div class="alerta-error">
+          <ul>
             <?php foreach ($errors as $error): ?>
               <li><?= htmlspecialchars($error) ?></li>
             <?php endforeach; ?>
@@ -67,7 +68,7 @@
       <section>
         <ul class="register-app">
           <li><a href=""><img src="../img/Login-apps/logo-google.webp" alt="Crear compte amb Google"></a></li>
-          <li><a href=""><img src="../img/Login-apps/logo-apple.webp" alt="Crear compte amb Apple"></a></li>
+          <li><a href="../controlador/github-callback.php"><img src="../img/Login-apps/logo-github.webp" alt="Crear compte amb GitHub"></a></li>
           <li><a href=""><img src="../img/Login-apps/logo-twitter.webp" alt="Crear compte amb X (twitter)"></a></li>
           <li><a href=""><img src="../img/Login-apps/logo-discord.webp" alt="Crear compte amb Discord"></a></li>
         </ul>

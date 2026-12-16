@@ -1,3 +1,4 @@
+//Oriol Fret
 const psw1 = document.getElementById("contrasenya");
 const psw2 = document.getElementById("c-contrasenya");
 const boto = document.getElementById("boto-reg");

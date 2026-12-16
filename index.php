@@ -1,4 +1,22 @@
-<?php session_start(); ?>
+<!-- Oriol Fret -->
+<?php
+session_start();
+require_once "model/model.php";
+
+// Autologin si no hi ha sessió oberta però existeix la cookie 'remember_me'
+if (!isset($_SESSION['usuari_id']) && isset($_COOKIE['remember_me'])) {
+    $usuariCookie = obtenirUsuariPerRememberToken($_COOKIE['remember_me']);
+    if ($usuariCookie) {
+        $_SESSION['usuari_id'] = $usuariCookie['id'];
+        $_SESSION['usuari_nom'] = $usuariCookie['nom_usuari'];
+        $_SESSION['usuari_avatar'] = $usuariCookie['avatar'] ?? 'img/avatars/default.webp';
+        $_SESSION['usuari_rol'] = $usuariCookie['rol'] ?? 'usuari';
+        $_SESSION['ultim_acces'] = time();
+    } else {
+        setcookie('remember_me', '', time() - 3600, '/');
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -49,9 +67,17 @@
             <button type="submit" class="boto-cerca" aria-label="Cercar">🔎︎</button>
         </form>
 
-        <!-- BOTONS DE LOGIN I REGISTRE -->
-        <nav class="usuari" aria-label="Accés d'usuari">
+        <!-- BOTONS D'USUARI, PERFIL I ADMIN -->
+        <nav class="usuari usuari-nav" aria-label="Accés d'usuari">
             <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="controlador/perfil.php" title="Editar perfil" class="enllac-avatar">
+                    <img src="<?php echo htmlspecialchars($_SESSION['usuari_avatar'] ?? 'img/avatars/default.webp'); ?>" 
+                         alt="Avatar" class="avatar-capcalera">
+                </a>
+                <a href="controlador/gestio-partits.php" class="boto">GESTIÓ PARTITS</a>
+                <?php if (($_SESSION['usuari_rol'] ?? '') === 'admin'): ?>
+                    <a href="controlador/admin.php" class="boto">ADMIN</a>
+                <?php endif; ?>
                 <a href="controlador/tancar-sessio.php" class="boto">TANCAR SESSIÓ</a>
             <?php else: ?>
                 <a href="controlador/register.php" class="boto">REGISTRAT</a>
@@ -64,7 +90,7 @@
     <main id="contingut-principal" class="contenidor"></main>
 
     <?php if (isset($_SESSION['usuari_id'])): ?>
-        <h1>HOLA <span style="text-decoration: underline;"><?php echo htmlspecialchars($_SESSION['usuari_nom']); ?></span> ⚽</h1>
+        <h1>HOLA <span class="nom-benvinguda"><?php echo htmlspecialchars($_SESSION['usuari_nom']); ?></span> ⚽</h1>
     <?php endif; ?> 
     <h1>INFORMACIÓ FUTBOL ACTUAL</h1>
 
@@ -198,31 +224,31 @@
                             <span class="num">1</span>
                             <img src="img/Escuts/España/escut-barça.webp" alt="escut equip top1 ES" tabindex="0">
                             <span class="nom">FC BARCELONA</span>
-                            <span class="dada">42</span>
+                            <span class="dada">48</span>
                         </li>
                         <li class="element top-2">
                             <span class="num">2</span>
                             <img src="img/Escuts/España/escut-madrid.webp" alt="escut equip top2 ES" tabindex="0">
                             <span class="nom">REAL MADRID</span>
-                            <span class="dada">36</span>
+                            <span class="dada">40</span>
                         </li>
                         <li class="element top-3">
                             <span class="num">3</span>
                             <img src="img/Escuts/España/escut-atletico.webp" alt="escut equip top3 ES" tabindex="0">
                             <span class="nom">ATLETICO DE MADRID</span>
-                            <span class="dada">34</span>
+                            <span class="dada">35</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
                             <img src="img/Escuts/España/escut-betis.webp" alt="escut equip top4 ES" tabindex="0">
                             <span class="nom">REAL BETIS</span>
-                            <span class="dada">27</span>
+                            <span class="dada">31</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
                             <img src="img/Escuts/España/escut-sevilla.webp" alt="escut equip top5 ES" tabindex="0">
                             <span class="nom">SEVILLA FC</span>
-                            <span class="dada">22</span>
+                            <span class="dada">26</span>
                         </li>
                     </ol>
                 </section>
@@ -239,31 +265,31 @@
                             <span class="num">1</span>
                             <img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="escut equip top1 ING" tabindex="0">
                             <span class="nom">ARSENAL FC</span>
-                            <span class="dada">30</span>
+                            <span class="dada">34</span>
                         </li>
                         <li class="element top-2">
                             <span class="num">2</span>
                             <img src="img/Escuts/Inglaterra/escut-manCity.webp" alt="escut equip top2 ING" tabindex="0">
                             <span class="nom">MANCHESTER CITY</span>
-                            <span class="dada">26</span>
+                            <span class="dada">28</span>
                         </li>
                         <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="escut equip top3 ING" tabindex="0">
-                            <span class="nom">LIVERPOOL FC</span>
-                            <span class="dada">25</span>
+                            <img src="img/Escuts/Inglaterra/escut-brighton.webp" alt="escut equip top3 ING" tabindex="0">
+                            <span class="nom">BRIGHTON FC</span>
+                            <span class="dada">27</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="img/Escuts/Inglaterra/escut-brighton.webp" alt="escut equip top4 ING" tabindex="0">
-                            <span class="nom">BRIGHTON FC</span>
-                            <span class="dada">23</span>
+                            <img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="escut equip top4 ING" tabindex="0">
+                            <span class="nom">LIVERPOOL FC</span>
+                            <span class="dada">26</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <img src="img/Escuts/Inglaterra/escut-bournemouth.webp" alt="escut equip top5 ING" tabindex="0">
-                            <span class="nom">BOURNEMOUTH</span>
-                            <span class="dada">22</span>
+                            <img src="img/Escuts/Inglaterra/escut-brentford.webp" alt="escut equip top5 ING" tabindex="0">
+                            <span class="nom">BRENTFORD</span>
+                            <span class="dada">25</span>
                         </li>
                     </ol>
                 </section>
@@ -280,31 +306,31 @@
                             <span class="num">1</span>
                             <img src="img/Escuts/Italia/escut-lazio.webp" alt="escut equip top1 ITA" tabindex="0">
                             <span class="nom">LAZIO</span>
-                            <span class="dada">35</span>
+                            <span class="dada">39</span>
                         </li>
                         <li class="element top-2">
                             <span class="num">2</span>
-                            <img src="img/Escuts/Italia/escut-roma.webp" alt="escut equip top2 ITA" tabindex="0">
-                            <span class="nom">AS ROMA</span>
-                            <span class="dada">33</span>
+                            <img src="img/Escuts/Italia/escut-interMilan.webp" alt="escut equip top2 ITA" tabindex="0">
+                            <span class="nom">INTER DE MILAN</span>
+                            <span class="dada">34</span>
                         </li>
                         <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="img/Escuts/Italia/escut-interMilan.webp" alt="escut equip top3 ITA" tabindex="0">
-                            <span class="nom">INTER DE MILAN</span>
-                            <span class="dada">32</span>
+                            <img src="img/Escuts/Italia/escut-milan.webp" alt="escut equip top3 ITA" tabindex="0">
+                            <span class="nom">AC MILAN</span>
+                            <span class="dada">34</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="img/Escuts/Italia/escut-milan.webp" alt="escut equip top4 ITA" tabindex="0">
-                            <span class="nom">AC MILAN</span>
-                            <span class="dada">30</span>
+                            <img src="img/Escuts/Italia/escut-roma.webp" alt="escut equip top4 ITA" tabindex="0">
+                            <span class="nom">ROMA FC</span>
+                            <span class="dada">33</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
                             <img src="img/Escuts/Italia/escut-como.webp" alt="escut equip top5 ITA" tabindex="0">
                             <span class="nom">CALCIO COMO</span>
-                            <span class="dada">29</span>
+                            <span class="dada">32</span>
                         </li>
                     </ol>
                 </section>
@@ -339,6 +365,8 @@
             <a href="index.php">Inici</a>
             <span aria-hidden="true">|</span>
             <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="controlador/perfil.php">El meu perfil</a>
+                <span aria-hidden="true">|</span>
                 <a href="controlador/tancar-sessio.php">Tancar sessió</a>
             <?php else: ?>
                 <a href="controlador/login.php">Iniciar sessió</a>

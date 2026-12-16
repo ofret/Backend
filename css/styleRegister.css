@@ -1,3 +1,4 @@
+/* Oriol Fret */
 @import "tailwindcss";
 
 body {
@@ -82,4 +83,12 @@ h1 {
 
 .linia-app {
   @apply flex items-center gap-3 w-full my-3.5 text-xs text-gray-300 before:content-[''] before:flex-1 before:h-px before:bg-[#E3BF3B]/40 after:content-[''] after:flex-1 after:h-px after:bg-[#E3BF3B]/40;
+}
+
+.alerta-error {
+  @apply text-red-400 bg-red-500/10 border border-red-400 px-3.5 py-2.5 rounded-md mb-4 text-sm;
+}
+
+.alerta-error ul {
+  @apply m-0 pl-4;
 }

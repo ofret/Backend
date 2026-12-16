@@ -1,4 +1,5 @@
-<!doctype html>
+<!-- Oriol Fret -->
+<!DOCTYPE html>
 <html lang="ca">
 
 <head>
@@ -9,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&display=swap"
     rel="stylesheet">
   <title>Login</title>
+  <?php if (!empty($mostrarCaptcha)): ?>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <?php endif; ?>
 </head>
 
 <body>
@@ -29,8 +33,8 @@
     <section class="contenidor-dreta">
 
       <?php if (!empty($errors)): ?>
-        <div class="errors" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.12); border: 1px solid #ff4d4d; padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9rem;">
-          <ul style="margin: 0; padding-left: 18px;">
+        <div class="alerta-error">
+          <ul>
             <?php foreach ($errors as $error): ?>
               <li><?= htmlspecialchars($error) ?></li>
             <?php endforeach; ?>
@@ -45,6 +49,17 @@
 
         <label for="login-password">Contrasenya</label>
         <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+
+        <div class="grup-checkbox">
+          <input type="checkbox" id="recordam" name="recordam">
+          <label for="recordam">Recorda'm</label>
+        </div>
+
+        <?php if (!empty($mostrarCaptcha)): ?>
+          <div class="bloc-recaptcha">
+            <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars(RECAPTCHA_SITE_KEY) ?>"></div>
+          </div>
+        <?php endif; ?>
 
         <button type="submit" class="btn-iniciar">Iniciar Sessió</button>
 
@@ -61,7 +76,7 @@
       <section>
         <ul class="register-app">
           <li><a href=""><img src="../img/Login-apps/logo-google.webp" alt="Crear compte amb Google"></a></li>
-          <li><a href=""><img src="../img/Login-apps/logo-apple.webp" alt="Crear compte amb Apple"></a></li>
+          <li><a href="../controlador/github-callback.php"><img src="../img/Login-apps/logo-github.webp" alt="Inicia sessió amb GitHub"></a></li>
           <li><a href=""><img src="../img/Login-apps/logo-twitter.webp" alt="Crear compte amb X (twitter)"></a></li>
           <li><a href=""><img src="../img/Login-apps/logo-discord.webp" alt="Crear compte amb Discord"></a></li>
         </ul>

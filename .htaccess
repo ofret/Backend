@@ -1,0 +1,20 @@
+# Evita que es pugui llistar el contingut de les carpetes si no hi ha index
+Options -Indexes
+
+# Protegeix fitxers sensibles perquè ningú els pugui descarregar des del navegador
+<FilesMatch "^(\.htaccess|\.git|composer\.json|composer\.lock|composer\.phar|README\.md|.*\.sql|.*\.pem)$">
+    Require all denied
+</FilesMatch>
+
+# Configuració segura de les cookies de sessió (evita robatori per XSS i enviament a altres dominis)
+<IfModule mod_php.c>
+    php_flag session.cookie_httponly On
+    php_value session.cookie_samesite Lax
+</IfModule>
+
+# Capçaleres bàsiques de seguretat HTTP
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>

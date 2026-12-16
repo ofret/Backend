@@ -1,3 +1,4 @@
+/* Oriol Fret */
 @import "tailwindcss";
 
 body {
@@ -187,7 +188,7 @@ h1 {
 }
 
 .img-escut {
-  @apply w-80 h-80 object-contain shrink-0 ml-8 mr-8;
+  @apply w-48 h-48 sm:w-80 sm:h-80 object-contain shrink-0 mx-auto md:ml-8 md:mr-8;
 }
 
 .menu-equips {
@@ -243,7 +244,7 @@ h1 {
 }
 
 .resultat {
-  @apply font-['Oswald'] font-bold text-6xl text-[#E3BF3B] tracking-widest whitespace-nowrap;
+  @apply font-['Oswald'] font-bold text-4xl sm:text-6xl text-[#E3BF3B] tracking-widest whitespace-nowrap;
 }
 
 .fase-partit {
@@ -257,4 +258,162 @@ h1 {
 .video-resum iframe,
 .video-resum video {
   @apply w-full h-full object-cover rounded-xl;
+}
+
+/* === PAGINACIÓ === */
+.paginacio {
+  @apply flex items-center justify-center gap-4 my-4;
+}
+
+.paginacio a {
+  @apply bg-gradient-to-r from-[#FFF099] via-[#E3BF3B] to-[#B38F19] text-[#061118] font-['Montserrat'] font-bold text-xs uppercase px-4 py-2 rounded hover:scale-105 transition-transform;
+}
+
+.paginacio .desactivat {
+  @apply bg-[#0E2533] text-gray-500 font-['Montserrat'] font-bold text-xs uppercase px-4 py-2 rounded border border-[#E3BF3B]/20;
+}
+
+.paginacio .pagina-info {
+  @apply text-[#E3BF3B] font-['Oswald'] font-bold text-sm uppercase px-2;
+}
+
+/* === ORDENACIÓ I DATA === */
+.form-ordenacio {
+  @apply flex items-center justify-end gap-3;
+}
+
+.form-ordenacio label {
+  @apply text-[#E3BF3B] font-['Oswald'] font-bold text-sm uppercase px-2;
+}
+
+.form-ordenacio select {
+  @apply bg-gradient-to-r from-[#FFF099] via-[#E3BF3B] to-[#B38F19] text-[#061118] font-['Montserrat'] font-bold text-xs uppercase px-4 py-2 rounded cursor-pointer;
+}
+
+.form-ordenacio option {
+  @apply bg-[#0E2533] text-white;
+}
+
+.data-partit {
+  @apply text-[#FFF099] font-['Oswald'] font-bold text-sm uppercase tracking-wider mt-4;
+}
+
+.form-limit {
+  @apply flex items-center gap-2 ml-4;
+}
+
+.form-limit label {
+  @apply text-[#FFF099] font-['Montserrat'] text-sm font-semibold;
+}
+
+.form-limit select {
+  @apply bg-[#0A1E3F] text-white border border-[#C69C2D] rounded-lg px-2 py-1 text-sm font-['Montserrat'] cursor-pointer focus:outline-none focus:border-[#FFF099];
+}
+
+/* === AVATAR CAPÇALERA I BENVINGUDA === */
+.usuari-nav {
+  @apply flex items-center gap-2.5;
+}
+
+.enllac-avatar {
+  @apply flex items-center no-underline;
+}
+
+.avatar-capcalera {
+  @apply w-10 h-10 rounded-full object-cover border-2 border-[#E3BF3B] hover:scale-105 transition-transform duration-200;
+}
+
+.nom-benvinguda {
+  @apply underline;
+}
+
+/* === ALERTES I MISSATGES === */
+.alerta-error {
+  @apply text-red-400 bg-red-500/10 border border-red-400 px-3.5 py-2.5 rounded-md mb-4 text-sm;
+}
+
+.alerta-error ul {
+  @apply m-0 pl-4;
+}
+
+.alerta-exit {
+  @apply text-emerald-400 bg-emerald-500/10 border border-emerald-400 px-3.5 py-2.5 rounded-md mb-4 text-sm;
+}
+
+/* === PANELL D'ADMINISTRADOR === */
+.seccio-admin {
+  @apply mb-8 overflow-x-auto;
+}
+
+.taula-admin {
+  @apply w-full border-collapse text-left text-sm;
+}
+
+.taula-admin thead tr {
+  @apply border-b border-[#E3BF3B]/40 text-[#E3BF3B] font-['Oswald'] uppercase tracking-wider;
+}
+
+.taula-admin tbody tr {
+  @apply border-b border-white/10 hover:bg-[#102544]/50 transition-colors;
+}
+
+.taula-admin th,
+.taula-admin td {
+  @apply p-3;
+}
+
+.avatar-taula {
+  @apply w-10 h-10 rounded-full object-cover border border-[#E3BF3B]/60;
+}
+
+.accions-taula {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.form-inline {
+  @apply inline;
+}
+
+.boto-perill {
+  @apply bg-none bg-red-700 text-white hover:bg-red-800;
+}
+
+.boto-secundari {
+  @apply bg-none bg-neutral-600 text-white hover:bg-neutral-700;
+}
+
+.form-partit-admin {
+  @apply grid gap-3 max-w-xl;
+}
+
+.form-partit-admin input[type="text"] {
+  @apply py-2 px-3 border border-[#E3BF3B]/60 rounded bg-[#102544] text-white placeholder:text-gray-400 outline-none focus:border-[#FFF099];
+}
+
+.accions-form-admin {
+  @apply flex gap-2.5 mt-2;
+}
+
+.llista-partits-admin {
+  @apply list-none p-0 m-0;
+}
+
+.item-partit-admin {
+  @apply flex flex-wrap justify-between items-center gap-3 py-3 border-b border-white/10;
+}
+
+.accions-taula select {
+    background-color: #0b192c;
+    color: #ffffff;
+    border: 2px solid #d4af37;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.accions-taula select option {
+    background-color: #0b192c;
+    color: #ffffff;
 }

@@ -1,3 +1,4 @@
+/* Oriol Fret */
 @import "tailwindcss";
 
 body {
@@ -57,7 +58,7 @@ h1 {
 }
 
 .links {
-  @apply flex justify-between items-center mt-1;
+  @apply flex flex-wrap justify-between items-center gap-2 mt-1;
 }
 
 .contenidor-dreta a {
@@ -82,4 +83,95 @@ h1 {
 
 .linia-app {
   @apply flex items-center gap-3 w-full my-5 text-xs text-gray-300 before:content-[''] before:flex-1 before:h-px before:bg-[#E3BF3B]/40 after:content-[''] after:flex-1 after:h-px after:bg-[#E3BF3B]/40;
+}
+
+/* === ALERTES I MISSATGES === */
+.alerta-error {
+  @apply text-red-400 bg-red-500/10 border border-red-400 px-3.5 py-2.5 rounded-md mb-4 text-sm;
+}
+
+.alerta-error ul {
+  @apply m-0 pl-4;
+}
+
+.alerta-exit {
+  @apply text-emerald-400 bg-emerald-500/10 border border-emerald-400 px-3.5 py-2.5 rounded-md mb-4 text-sm;
+}
+
+/* === CHECKBOX RECORDA'M I RECAPTCHA === */
+.grup-checkbox {
+  @apply flex items-center gap-2 mt-1 mb-2;
+}
+
+.contenidor-dreta .grup-checkbox input {
+  @apply w-auto m-0 cursor-pointer accent-[#E3BF3B];
+}
+
+.contenidor-dreta .grup-checkbox label {
+  @apply m-0 cursor-pointer text-white font-normal normal-case tracking-normal;
+}
+
+.bloc-recaptcha {
+  @apply my-1 flex justify-center;
+}
+
+/* === VISTA PERFIL I AVATAR === */
+.perfil-esquerra {
+  @apply flex flex-col items-center justify-center gap-4;
+}
+
+.avatar-gran {
+  @apply w-44 h-44 rounded-full object-cover border-3 border-[#E3BF3B] shadow-lg;
+}
+
+.perfil-nom-rol {
+  @apply text-[#FFF099] font-['Oswald'] font-bold tracking-wider uppercase text-lg;
+}
+
+.separador-form {
+  @apply my-2 border-[#E3BF3B]/30;
+}
+
+.contenidor-dreta input[type="file"] {
+  @apply text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-['Montserrat'] file:font-bold file:uppercase file:bg-[#E3BF3B] file:text-[#061118] file:cursor-pointer hover:file:brightness-110;
+}
+
+.grup-checkbox {
+  @apply flex items-center gap-2;
+}
+.grup-checkbox input {
+  @apply w-auto;
+}
+
+.fila-avatar-input {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.fila-avatar-input input[type="file"] {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.boto-treure-avatar {
+    margin: 0;
+    padding: 0 16px;
+    background-color: #0f2342;
+    color: #ff3b3b;
+    border: 1.5px solid #d4af37;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.boto-treure-avatar:hover {
+    background-color: #173461;
+    border-color: #f3d060;
 }

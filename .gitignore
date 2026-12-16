@@ -1,2 +1,12 @@
-node_modules/
 .DS_Store
+
+# Archivos de configuración con claves privadas
+model/config.php
+
+# Dependencias de Composer y Node
+/vendor/
+/node_modules/
+
+# Avatars subidos por usuarios (mantener solo el de por defecto)
+img/avatars/*
+!img/avatars/default.webp

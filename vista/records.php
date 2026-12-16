@@ -1,3 +1,7 @@
+<!-- Oriol Fret -->
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -5,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Informació futbol actualitat">
-    <title>Millors Partits 25-26</title>
+    <title>Records</title>
     <link rel="stylesheet" href="../css/output2.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&display=swap"
@@ -48,10 +52,21 @@
             <button type="submit" class="boto-cerca" aria-label="Cercar">🔎︎</button>
         </form>
 
-        <!-- BOTONS DE LOGIN I REGISTRE -->
-        <nav class="usuari" aria-label="Accés d'usuari">
-            <a href="../controlador/register.php" class="boto">REGISTRAT</a>
-            <a href="../controlador/login.php" class="boto">INICIAR SESSIÓ</a>
+        <!-- BOTONS D'USUARI, PERFIL I ADMIN -->
+        <nav class="usuari usuari-nav" aria-label="Accés d'usuari">
+            <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="../controlador/perfil.php" title="Editar perfil" class="enllac-avatar">
+                    <img src="../<?php echo htmlspecialchars($_SESSION['usuari_avatar'] ?? 'img/avatars/default.webp'); ?>" 
+                         alt="Avatar" class="avatar-capcalera">
+                </a>
+                <?php if (($_SESSION['usuari_rol'] ?? '') === 'admin'): ?>
+                    <a href="../controlador/admin.php" class="boto">ADMIN</a>
+                <?php endif; ?>
+                <a href="../controlador/tancar-sessio.php" class="boto">TANCAR SESSIÓ</a>
+            <?php else: ?>
+                <a href="../controlador/register.php" class="boto">REGISTRAT</a>
+                <a href="../controlador/login.php" class="boto">INICIAR SESSIÓ</a>
+            <?php endif; ?>
         </nav>
 
     </header>
@@ -68,11 +83,13 @@
             <a href="../index.php">Inici</a>
             <span aria-hidden="true">|</span>
             <?php if (isset($_SESSION['usuari_id'])): ?>
-            <a href="../controlador/tancar-sessio.php">Tancar sessió</a>
+                <a href="../controlador/perfil.php">El meu perfil</a>
+                <span aria-hidden="true">|</span>
+                <a href="../controlador/tancar-sessio.php">Tancar sessió</a>
             <?php else: ?>
-            <a href="../controlador/login.php">Iniciar sessió</a>
-            <span aria-hidden="true">|</span>
-            <a href="../controlador/register.php">Registra't</a>
+                <a href="../controlador/login.php">Iniciar sessió</a>
+                <span aria-hidden="true">|</span>
+                <a href="../controlador/register.php">Registra't</a>
             <?php endif; ?>
         </nav>
         <p>&copy; 2026 Informació Futbol Actual - Oriol Fret</p>
